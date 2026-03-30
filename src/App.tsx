@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { Text } from '@atlaskit/primitives';
 import Toggle from '@atlaskit/toggle';
 import { createPortal } from 'react-dom';
+import TeamworkGraphPage from './components/TeamworkGraphPage';
 
 // Styled components
 const MorphContainer = styled(motion.div)`
@@ -59,6 +60,7 @@ function App({ mode: _mode, onToggleTheme: _onToggleTheme }: AppProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const [collapsing, setCollapsing] = useState(false);
+  const [showPage, setShowPage] = useState(false);
 
   // Show small logo for 2s, then morph to open state
   useEffect(() => {
@@ -114,6 +116,30 @@ function App({ mode: _mode, onToggleTheme: _onToggleTheme }: AppProps) {
     }
   };
 
+  if (showPage) {
+    return (
+      <>
+        <TeamworkGraphPage />
+        {createPortal(
+          <ToggleFooter>
+            <Toggle
+              isChecked={_mode === 'dark'}
+              onChange={_onToggleTheme}
+              size="large"
+              label="Dark mode"
+            />
+            <ToggleLabel>
+              <Heading size="xsmall" color={token('color.text.subtlest') as any} as="span">
+                Dark mode
+              </Heading>
+            </ToggleLabel>
+          </ToggleFooter>,
+          document.body
+        )}
+      </>
+    );
+  }
+
   return (
     <MorphContainer
       initial="closed"
@@ -146,12 +172,29 @@ function App({ mode: _mode, onToggleTheme: _onToggleTheme }: AppProps) {
               transition={{ duration: 0.5 }}
               style={{ width: '100%' }}
             >
-              <Heading size="xlarge">You're all set!</Heading>
+              <Heading size="xlarge">Teamwork Graph</Heading>
               <HeadingSpacer />
-              <Heading size="small">Head back to Cursor and ask it to build something. It will use the Atlassian Design System to assemble the UI.</Heading>
+              <Heading size="small">Explore teams, goals, projects, and their relationships across your Atlassian organization.</Heading>
+              <HeadingSpacer />
+              <HeadingSpacer />
+              <button
+                onClick={() => setShowPage(true)}
+                style={{
+                  background: '#0052CC',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: 6,
+                  padding: '10px 24px',
+                  fontSize: 14,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Get Started
+              </button>
               <HeadingSpacer />
               <Text color="color.text.subtlest" size="medium" as="span">
-                Atlas Vibekit
+                Powered by Atlassian Teamwork Graph API
               </Text>
             </motion.div>
           )}
